@@ -23,7 +23,7 @@ Then open [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-A GitHub Actions workflow deploys the site to GitHub Pages on pushes to `main` or `master` (`.github/workflows/pages.yml`).
+A GitHub Actions workflow deploys the site to GitHub Pages on pushes to `main` (`.github/workflows/pages.yml`).
 
 ## Data & tech
 
