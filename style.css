@@ -77,6 +77,27 @@ a {
   max-width: 540px;
 }
 
+.lang {
+  flex: 0 0 auto;
+  margin-left: auto;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 #q {
   width: 100%;
   height: 38px;
@@ -589,10 +610,19 @@ main {
     font-size: 16px;
   }
 
+  .lang {
+    height: 32px;
+  }
+
   .search {
     order: 3;
     flex-basis: 100%;
     max-width: none;
+  }
+
+  .lang {
+    height: 30px;
+    margin-left: auto;
   }
 
 

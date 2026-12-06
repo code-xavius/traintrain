@@ -13,40 +13,45 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./" aria-label="traintrain, accueil">traintrain</a>
+  <a class="brand" href="./" aria-label="traintrain, accueil" data-i18n-aria-label="home">traintrain</a>
   <div class="search" id="search">
-    <input id="q" type="search" placeholder="Ville ou gare de départ" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" aria-label="Ville ou gare de départ">
+    <input id="q" type="search" placeholder="Ville ou gare de départ" data-i18n-placeholder="searchPlaceholder" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" aria-label="Ville ou gare de départ" data-i18n-aria-label="searchPlaceholder">
     <ul id="suggest" class="suggest" role="listbox" hidden></ul>
   </div>
-
+  <select id="lang" class="lang" aria-label="Langue" data-i18n-aria-label="langLabel">
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+    <option value="es">ES</option>
+    <option value="it">IT</option>
+  </select>
 </header>
 <div class="progress" id="progress" hidden></div>
 <main>
-  <div id="map" aria-label="Carte des destinations directes"></div>
+  <div id="map" aria-label="Carte des destinations directes" data-i18n-aria-label="mapLabel"></div>
   <aside id="panel" aria-live="polite">
     <div class="panel-top">
       <div class="origin">
-        <div class="eyebrow">Départ</div>
+        <div class="eyebrow" data-i18n="departure">Départ</div>
         <h1 id="origin-name">Choisissez une gare</h1>
         <div id="summary" class="summary"></div>
       </div>
-      <button id="collapse" class="collapse" type="button" aria-label="Réduire le panneau" aria-expanded="true">–</button>
+      <button id="collapse" class="collapse" type="button" aria-label="Réduire le panneau" data-i18n-aria-label="collapsePanel" aria-expanded="true">–</button>
     </div>
     <div class="filter" id="filter-wrap" hidden>
-      <input id="filter" type="search" placeholder="Filtrer les destinations" autocomplete="off" aria-label="Filtrer les destinations">
+      <input id="filter" type="search" placeholder="Filtrer les destinations" data-i18n-placeholder="filterPlaceholder" autocomplete="off" aria-label="Filtrer les destinations" data-i18n-aria-label="filterPlaceholder">
       <div class="filter-row">
-        <select id="type-filter" aria-label="Filtrer par type de train">
-          <option value="all">Tous les types</option>
+        <select id="type-filter" aria-label="Filtrer par type de train" data-i18n-aria-label="typeFilterLabel">
+          <option value="all" data-i18n="allTypes">Tous les types</option>
         </select>
-        <select id="operator-filter" aria-label="Filtrer par compagnie">
-          <option value="all">Toutes les compagnies</option>
+        <select id="operator-filter" aria-label="Filtrer par compagnie" data-i18n-aria-label="operatorFilterLabel">
+          <option value="all" data-i18n="allOperators">Toutes les compagnies</option>
         </select>
       </div>
     </div>
     <div id="results" class="results"></div>
     <div class="panel-foot">
-      <span>Données <a href="https://transitous.org" target="_blank" rel="noopener">Transitous</a> · OpenStreetMap</span>
-      <span id="cache-note">résultats mis en cache</span>
+      <span><span data-i18n="data">Données</span> <a href="https://transitous.org" target="_blank" rel="noopener">Transitous</a> · OpenStreetMap</span>
+      <span id="cache-note" data-i18n="cached">résultats mis en cache</span>
     </div>
   </aside>
 </main>

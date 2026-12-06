@@ -10,6 +10,215 @@
   const FAMILY_ORDER = { high: 0, inter: 1, regional: 2, other: 3 };
   const TTL = { geo: 86400000, dests: 1800000, lines: 1800000, plan: 3600000 };
   const SMALL = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'sur', 'sous', 'et', 'aux', 'au', 'en', 'd', 'l']);
+  const LANGS = ['fr', 'en', 'es', 'it'];
+  const UNSPEC = '\u0000unspecified';
+  const I18N = {
+    fr: {
+      title: 'traintrain — destinations directes en train',
+      metaDesc: 'Carte des destinations accessibles en train direct depuis une gare, avec durée, type de train et compagnie.',
+      home: 'traintrain, accueil',
+      langLabel: 'Langue',
+      searchPlaceholder: 'Ville ou gare de départ',
+      mapLabel: 'Carte des destinations directes',
+      departure: 'Départ',
+      chooseStation: 'Choisissez une gare',
+      collapsePanel: 'Réduire le panneau',
+      expandPanel: 'Agrandir le panneau',
+      filterPlaceholder: 'Filtrer les destinations',
+      typeFilterLabel: 'Filtrer par type de train',
+      operatorFilterLabel: 'Filtrer par compagnie',
+      allTypes: 'Tous les types',
+      allOperators: 'Toutes les compagnies',
+      data: 'Données',
+      cached: 'résultats mis en cache',
+      legendHigh: 'Grande vitesse / TGV',
+      legendInter: 'Intercités',
+      legendRegional: 'TER / régional',
+      legendOther: 'Autre',
+      noStation: 'Aucune gare trouvée',
+      directTrain: 'Train direct',
+      departures: (n) => `${n} départ${n > 1 ? 's' : ''}/24 h`,
+      emptyTitle: 'Où partez-vous ?',
+      emptyText: 'Cherchez une gare pour voir toutes les destinations en train direct.',
+      directDestinations: 'Destinations directes',
+      noMatch: 'Aucune destination ne correspond aux filtres.',
+      noDest: 'Aucune destination directe trouvée.',
+      unspecified: 'Non précisée',
+      searching: 'Recherche des destinations directes…',
+      serviceDown: 'Le service de recherche est indisponible.',
+      retry: 'Réessayer',
+      direct: 'direct',
+      loading: 'chargement…',
+      typeLabel: 'Type',
+      timeLabel: 'Temps',
+      operatorLabel: 'Compagnie',
+      train: 'Train',
+      highSpeed: 'Grande vitesse',
+      destCount: (n) => `${n} destination${n > 1 ? 's' : ''} directe${n > 1 ? 's' : ''}`,
+    },
+    en: {
+      title: 'traintrain — direct train destinations',
+      metaDesc: 'Map of destinations reachable by direct train from a station, with travel time, train type and operator.',
+      home: 'traintrain, home',
+      langLabel: 'Language',
+      searchPlaceholder: 'City or departure station',
+      mapLabel: 'Map of direct destinations',
+      departure: 'Departure',
+      chooseStation: 'Choose a station',
+      collapsePanel: 'Collapse panel',
+      expandPanel: 'Expand panel',
+      filterPlaceholder: 'Filter destinations',
+      typeFilterLabel: 'Filter by train type',
+      operatorFilterLabel: 'Filter by operator',
+      allTypes: 'All types',
+      allOperators: 'All operators',
+      data: 'Data',
+      cached: 'cached results',
+      legendHigh: 'High speed / TGV',
+      legendInter: 'Intercités',
+      legendRegional: 'TER / regional',
+      legendOther: 'Other',
+      noStation: 'No station found',
+      directTrain: 'Direct train',
+      departures: (n) => `${n} departure${n === 1 ? '' : 's'}/24 h`,
+      emptyTitle: 'Where are you leaving from?',
+      emptyText: 'Search for a station to see every direct train destination.',
+      directDestinations: 'Direct destinations',
+      noMatch: 'No destination matches the filters.',
+      noDest: 'No direct destination found.',
+      unspecified: 'Not specified',
+      searching: 'Searching for direct destinations…',
+      serviceDown: 'The search service is unavailable.',
+      retry: 'Retry',
+      direct: 'direct',
+      loading: 'loading…',
+      typeLabel: 'Type',
+      timeLabel: 'Time',
+      operatorLabel: 'Operator',
+      train: 'Train',
+      highSpeed: 'High speed',
+      destCount: (n) => `${n} direct destination${n === 1 ? '' : 's'}`,
+    },
+    es: {
+      title: 'traintrain — destinos directos en tren',
+      metaDesc: 'Mapa de los destinos accesibles en tren directo desde una estación, con duración, tipo de tren y operador.',
+      home: 'traintrain, inicio',
+      langLabel: 'Idioma',
+      searchPlaceholder: 'Ciudad o estación de salida',
+      mapLabel: 'Mapa de los destinos directos',
+      departure: 'Salida',
+      chooseStation: 'Elige una estación',
+      collapsePanel: 'Contraer el panel',
+      expandPanel: 'Expandir el panel',
+      filterPlaceholder: 'Filtrar los destinos',
+      typeFilterLabel: 'Filtrar por tipo de tren',
+      operatorFilterLabel: 'Filtrar por operador',
+      allTypes: 'Todos los tipos',
+      allOperators: 'Todos los operadores',
+      data: 'Datos',
+      cached: 'resultados en caché',
+      legendHigh: 'Alta velocidad / TGV',
+      legendInter: 'Intercités',
+      legendRegional: 'TER / regional',
+      legendOther: 'Otro',
+      noStation: 'No se encontró ninguna estación',
+      directTrain: 'Tren directo',
+      departures: (n) => `${n} salida${n === 1 ? '' : 's'}/24 h`,
+      emptyTitle: '¿Desde dónde sales?',
+      emptyText: 'Busca una estación para ver todos los destinos en tren directo.',
+      directDestinations: 'Destinos directos',
+      noMatch: 'Ningún destino coincide con los filtros.',
+      noDest: 'No se encontró ningún destino directo.',
+      unspecified: 'No especificado',
+      searching: 'Buscando destinos directos…',
+      serviceDown: 'El servicio de búsqueda no está disponible.',
+      retry: 'Reintentar',
+      direct: 'directo',
+      loading: 'cargando…',
+      typeLabel: 'Tipo',
+      timeLabel: 'Duración',
+      operatorLabel: 'Operador',
+      train: 'Tren',
+      highSpeed: 'Alta velocidad',
+      destCount: (n) => `${n} destino${n === 1 ? '' : 's'} directo${n === 1 ? '' : 's'}`,
+    },
+    it: {
+      title: 'traintrain — destinazioni dirette in treno',
+      metaDesc: 'Mappa delle destinazioni raggiungibili in treno diretto da una stazione, con durata, tipo di treno e operatore.',
+      home: 'traintrain, home',
+      langLabel: 'Lingua',
+      searchPlaceholder: 'Città o stazione di partenza',
+      mapLabel: 'Mappa delle destinazioni dirette',
+      departure: 'Partenza',
+      chooseStation: 'Scegli una stazione',
+      collapsePanel: 'Riduci il pannello',
+      expandPanel: 'Espandi il pannello',
+      filterPlaceholder: 'Filtra le destinazioni',
+      typeFilterLabel: 'Filtra per tipo di treno',
+      operatorFilterLabel: 'Filtra per operatore',
+      allTypes: 'Tutti i tipi',
+      allOperators: 'Tutti gli operatori',
+      data: 'Dati',
+      cached: 'risultati in cache',
+      legendHigh: 'Alta velocità / TGV',
+      legendInter: 'Intercités',
+      legendRegional: 'TER / regionale',
+      legendOther: 'Altro',
+      noStation: 'Nessuna stazione trovata',
+      directTrain: 'Treno diretto',
+      departures: (n) => `${n} partenz${n === 1 ? 'a' : 'e'}/24 h`,
+      emptyTitle: 'Da dove parti?',
+      emptyText: 'Cerca una stazione per vedere tutte le destinazioni in treno diretto.',
+      directDestinations: 'Destinazioni dirette',
+      noMatch: 'Nessuna destinazione corrisponde ai filtri.',
+      noDest: 'Nessuna destinazione diretta trovata.',
+      unspecified: 'Non specificato',
+      searching: 'Ricerca delle destinazioni dirette…',
+      serviceDown: 'Il servizio di ricerca non è disponibile.',
+      retry: 'Riprova',
+      direct: 'diretto',
+      loading: 'caricamento…',
+      typeLabel: 'Tipo',
+      timeLabel: 'Durata',
+      operatorLabel: 'Operatore',
+      train: 'Treno',
+      highSpeed: 'Alta velocità',
+      destCount: (n) => `${n} destinazion${n === 1 ? 'e' : 'i'} dirett${n === 1 ? 'a' : 'i'}`,
+    },
+  };
+
+  function detectLang() {
+    const fromUrl = String(new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase();
+    if (LANGS.includes(fromUrl)) {
+      try {
+        localStorage.setItem('tt:lang', fromUrl);
+      } catch (_) {}
+      return fromUrl;
+    }
+    try {
+      const saved = localStorage.getItem('tt:lang');
+      if (LANGS.includes(saved)) return saved;
+    } catch (_) {}
+    for (const l of navigator.languages || [navigator.language || '']) {
+      const code = String(l).slice(0, 2).toLowerCase();
+      if (LANGS.includes(code)) return code;
+    }
+    return 'fr';
+  }
+
+  let lang = detectLang();
+
+  function t(key, ...args) {
+    const dict = I18N[lang] || I18N.fr;
+    const value = key in dict ? dict[key] : I18N.fr[key];
+    return typeof value === 'function' ? value(...args) : value;
+  }
+
+  function typeLabel(type) {
+    if (type === 'Grande vitesse') return t('highSpeed');
+    if (type === 'Train') return t('train');
+    return type;
+  }
 
   const $ = (id) => document.getElementById(id);
   const q = $('q');
@@ -58,15 +267,20 @@
   const destLayer = L.layerGroup().addTo(map);
 
   const legend = L.control({ position: 'bottomleft' });
-  legend.onAdd = () => {
-    const div = L.DomUtil.create('div', 'legend');
-    div.innerHTML = [
-      `<span><i style="background:${COLORS.high}"></i>Grande vitesse / TGV</span>`,
-      `<span><i style="background:${COLORS.inter}"></i>Intercités</span>`,
-      `<span><i style="background:${COLORS.regional}"></i>TER / régional</span>`,
-      `<span><i style="background:${COLORS.other}"></i>Autre</span>`,
+  let legendEl = null;
+  function renderLegend() {
+    if (!legendEl) return;
+    legendEl.innerHTML = [
+      `<span><i style="background:${COLORS.high}"></i>${t('legendHigh')}</span>`,
+      `<span><i style="background:${COLORS.inter}"></i>${t('legendInter')}</span>`,
+      `<span><i style="background:${COLORS.regional}"></i>${t('legendRegional')}</span>`,
+      `<span><i style="background:${COLORS.other}"></i>${t('legendOther')}</span>`,
     ].join('');
-    return div;
+  }
+  legend.onAdd = () => {
+    legendEl = L.DomUtil.create('div', 'legend');
+    renderLegend();
+    return legendEl;
   };
   legend.addTo(map);
 
@@ -304,7 +518,7 @@
   }
 
   async function geocode(text) {
-    const key = cache.key(['geo', text.toLowerCase()]);
+    const key = cache.key(['geo', lang, text.toLowerCase()]);
     const hit = cache.get(key, TTL.geo);
     if (hit) return hit;
     const params = [
@@ -312,7 +526,7 @@
       'type=STOP',
       'mode=RAIL',
       'numResults=12',
-      'language=fr',
+      `language=${lang}`,
     ].join('&');
     const data = await api('/api/v1/geocode', params);
     const items = dedupeStops(Array.isArray(data) ? data : [], text);
@@ -361,7 +575,7 @@
     if (!items.length) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = 'Aucune gare trouvée';
+      li.textContent = t('noStation');
       suggest.appendChild(li);
       suggest.hidden = false;
       q.setAttribute('aria-expanded', 'true');
@@ -478,14 +692,14 @@
   }
 
   function renderOrigin() {
-    originName.textContent = state.origin ? displayName(state.origin.name) : 'Choisissez une gare';
-    document.title = state.origin ? `${displayName(state.origin.name)} — traintrain` : 'traintrain — destinations directes en train';
+    originName.textContent = state.origin ? displayName(state.origin.name) : t('chooseStation');
+    document.title = state.origin ? `${displayName(state.origin.name)} — traintrain` : t('title');
   }
 
   function activeDests() {
     return state.destinations.filter((d) => {
       if (state.typeFilter !== 'all' && (d.type || 'Train') !== state.typeFilter) return false;
-      if (state.operatorFilter !== 'all' && (d.operator || 'Non précisée') !== state.operatorFilter) return false;
+      if (state.operatorFilter !== 'all' && (d.operator || UNSPEC) !== state.operatorFilter) return false;
       return true;
     });
   }
@@ -495,20 +709,19 @@
       summary.textContent = '';
       return;
     }
-    const n = activeDests().length;
-    summary.textContent = `${n} destination${n > 1 ? 's' : ''} directe${n > 1 ? 's' : ''}`;
+    summary.textContent = t('destCount', activeDests().length);
   }
 
   function syncFilterOptions() {
     const typeSel = $('type-filter');
     const opSel = $('operator-filter');
     if (!typeSel || !opSel) return;
-    const types = Array.from(new Set(state.destinations.map((d) => d.type || 'Train'))).sort((a, b) => (FAMILY_ORDER[familyOf(a)] ?? 9) - (FAMILY_ORDER[familyOf(b)] ?? 9) || a.localeCompare(b, 'fr'));
-    const ops = Array.from(new Set(state.destinations.map((d) => d.operator || 'Non précisée'))).sort((a, b) => a.localeCompare(b, 'fr'));
+    const types = Array.from(new Set(state.destinations.map((d) => d.type || 'Train'))).sort((a, b) => (FAMILY_ORDER[familyOf(a)] ?? 9) - (FAMILY_ORDER[familyOf(b)] ?? 9) || a.localeCompare(b, lang));
+    const ops = Array.from(new Set(state.destinations.map((d) => d.operator || UNSPEC))).sort((a, b) => a.localeCompare(b, lang));
     if (state.typeFilter !== 'all' && !types.includes(state.typeFilter)) state.typeFilter = 'all';
     if (state.operatorFilter !== 'all' && !ops.includes(state.operatorFilter)) state.operatorFilter = 'all';
-    typeSel.innerHTML = `<option value="all">Tous les types</option>${types.map((t) => `<option value="${escapeHtml(t)}"${t === state.typeFilter ? ' selected' : ''}>${escapeHtml(t)}</option>`).join('')}`;
-    opSel.innerHTML = `<option value="all">Toutes les compagnies</option>${ops.map((o) => `<option value="${escapeHtml(o)}"${o === state.operatorFilter ? ' selected' : ''}>${escapeHtml(o)}</option>`).join('')}`;
+    typeSel.innerHTML = `<option value="all">${t('allTypes')}</option>${types.map((ty) => `<option value="${escapeHtml(ty)}"${ty === state.typeFilter ? ' selected' : ''}>${escapeHtml(typeLabel(ty))}</option>`).join('')}`;
+    opSel.innerHTML = `<option value="all">${t('allOperators')}</option>${ops.map((o) => `<option value="${escapeHtml(o)}"${o === state.operatorFilter ? ' selected' : ''}>${escapeHtml(o === UNSPEC ? t('unspecified') : o)}</option>`).join('')}`;
   }
 
   function filteredDests() {
@@ -555,7 +768,7 @@
     if (dest.type) meta.appendChild(badge(dest.type, dest.family));
     const op = document.createElement('span');
     op.className = 'op';
-    op.textContent = dest.operator || 'Train direct';
+    op.textContent = dest.operator || t('directTrain');
     meta.appendChild(op);
   }
 
@@ -572,7 +785,7 @@
     meta.className = 'meta';
     const parts = [];
     if (line.operator) parts.push(line.operator);
-    parts.push(`${line.departures} départ${line.departures > 1 ? 's' : ''}/24 h`);
+    parts.push(t('departures', line.departures));
     meta.textContent = parts.join(' · ');
 
     row.append(b, term, meta);
@@ -590,7 +803,9 @@
       results.innerHTML = '';
       const el = document.createElement('div');
       el.className = 'state';
-      el.innerHTML = '<strong>Où partez-vous ?</strong><br>Cherchez une gare pour voir toutes les destinations en train direct.';
+      const strong = document.createElement('strong');
+      strong.textContent = t('emptyTitle');
+      el.append(strong, document.createElement('br'), document.createTextNode(t('emptyText')));
       results.appendChild(el);
       filterWrap.hidden = true;
       return;
@@ -601,14 +816,14 @@
 
     const dests = filteredDests();
     if (dests.length) {
-      results.appendChild(section('Destinations directes', dests.length));
+      results.appendChild(section(t('directDestinations'), dests.length));
       const frag = document.createDocumentFragment();
       for (const d of dests) frag.appendChild(destRow(d));
       results.appendChild(frag);
     } else if (state.destinations.length) {
-      results.appendChild(stateNode('Aucune destination ne correspond aux filtres.'));
+      results.appendChild(stateNode(t('noMatch')));
     } else {
-      results.appendChild(stateNode('Aucune destination directe trouvée.'));
+      results.appendChild(stateNode(t('noDest')));
     }
 
     filterWrap.hidden = state.destinations.length === 0;
@@ -921,11 +1136,11 @@
     return `
       <div class="pop">
         <div class="pop-name">${escapeHtml(displayName(dest.name))}</div>
-        <div class="pop-dur">${fmtDuration(duration)} direct${loading ? ' · chargement…' : ''}</div>
+        <div class="pop-dur">${fmtDuration(duration)} ${t('direct')}${loading ? ` · ${t('loading')}` : ''}</div>
         <div class="pop-rows">
-          <div class="pop-row"><span class="pop-label">Type</span>${type ? `<span class="badge ${family || familyOf(type)}">${escapeHtml(type)}</span>` : '<span class="op">Train</span>'}</div>
-          <div class="pop-row"><span class="pop-label">Temps</span><span class="pop-val">${fmtDuration(duration)}</span></div>
-          <div class="pop-row"><span class="pop-label">Compagnie</span><span class="pop-val">${escapeHtml(operator || 'Non précisée')}</span></div>
+          <div class="pop-row"><span class="pop-label">${t('typeLabel')}</span>${type ? `<span class="badge ${family || familyOf(type)}">${escapeHtml(typeLabel(type))}</span>` : `<span class="op">${t('train')}</span>`}</div>
+          <div class="pop-row"><span class="pop-label">${t('timeLabel')}</span><span class="pop-val">${fmtDuration(duration)}</span></div>
+          <div class="pop-row"><span class="pop-label">${t('operatorLabel')}</span><span class="pop-val">${escapeHtml(operator || t('unspecified'))}</span></div>
         </div>
       </div>
     `;
@@ -1052,7 +1267,7 @@
     drawOrigin();
     map.setView([origin.lat, origin.lon], 8);
     results.innerHTML = '';
-    results.appendChild(stateNode('Recherche des destinations directes…'));
+    results.appendChild(stateNode(t('searching')));
     setLoading(true);
     updateUrl();
 
@@ -1067,7 +1282,7 @@
       results.innerHTML = '';
       const err = document.createElement('div');
       err.className = 'state error';
-      err.innerHTML = 'Le service de recherche est indisponible. <button class="retry" type="button">Réessayer</button>';
+      err.innerHTML = `${t('serviceDown')} <button class="retry" type="button">${t('retry')}</button>`;
       results.appendChild(err);
       err.querySelector('.retry').addEventListener('click', () => loadOrigin(origin));
       return;
@@ -1109,16 +1324,50 @@
     applyFilters();
   });
 
+  function updateCollapseLabel() {
+    const collapsed = panel.classList.contains('collapsed');
+    collapse.setAttribute('aria-label', collapsed ? t('expandPanel') : t('collapsePanel'));
+    collapse.setAttribute('aria-expanded', String(!collapsed));
+  }
+
   collapse.addEventListener('click', () => {
     panel.classList.toggle('collapsed');
     const collapsed = panel.classList.contains('collapsed');
     collapse.textContent = collapsed ? '+' : '–';
-    collapse.setAttribute('aria-label', collapsed ? 'Agrandir le panneau' : 'Réduire le panneau');
-    collapse.setAttribute('aria-expanded', String(!collapsed));
+    updateCollapseLabel();
     setTimeout(() => map.invalidateSize(), 220);
   });
 
   window.addEventListener('resize', () => map.invalidateSize());
 
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
+    for (const el of document.querySelectorAll('[data-i18n-aria-label]')) el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', t('metaDesc'));
+  }
+
+  const langSel = $('lang');
+  if (langSel) {
+    langSel.value = lang;
+    langSel.addEventListener('change', () => {
+      lang = LANGS.includes(langSel.value) ? langSel.value : 'fr';
+      try {
+        localStorage.setItem('tt:lang', lang);
+      } catch (_) {}
+      applyStatic();
+      renderLegend();
+      renderOrigin();
+      updateCollapseLabel();
+      setSummary();
+      renderResults();
+      drawMap(false);
+    });
+  }
+
+  applyStatic();
+  renderOrigin();
   if (!readUrl()) renderResults();
 })();
