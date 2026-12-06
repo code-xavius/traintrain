@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>traintrain — destinations directes en train</title>
+<meta name="description" content="Carte des destinations accessibles en train direct depuis une gare, avec durée, type de train et compagnie.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://api.transitous.org">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="traintrain, accueil">traintrain</a>
+  <div class="search" id="search">
+    <input id="q" type="search" placeholder="Ville ou gare de départ" autocomplete="off" autocapitalize="off" spellcheck="false" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" aria-label="Ville ou gare de départ">
+    <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+  </div>
+
+</header>
+<div class="progress" id="progress" hidden></div>
+<main>
+  <div id="map" aria-label="Carte des destinations directes"></div>
+  <aside id="panel" aria-live="polite">
+    <div class="panel-top">
+      <div class="origin">
+        <div class="eyebrow">Départ</div>
+        <h1 id="origin-name">Choisissez une gare</h1>
+        <div id="summary" class="summary"></div>
+      </div>
+      <button id="collapse" class="collapse" type="button" aria-label="Réduire le panneau" aria-expanded="true">–</button>
+    </div>
+    <div class="filter" id="filter-wrap" hidden>
+      <input id="filter" type="search" placeholder="Filtrer les destinations" autocomplete="off" aria-label="Filtrer les destinations">
+      <div class="filter-row">
+        <select id="type-filter" aria-label="Filtrer par type de train">
+          <option value="all">Tous les types</option>
+        </select>
+        <select id="operator-filter" aria-label="Filtrer par compagnie">
+          <option value="all">Toutes les compagnies</option>
+        </select>
+      </div>
+    </div>
+    <div id="results" class="results"></div>
+    <div class="panel-foot">
+      <span>Données <a href="https://transitous.org" target="_blank" rel="noopener">Transitous</a> · OpenStreetMap</span>
+      <span id="cache-note">résultats mis en cache</span>
+    </div>
+  </aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
